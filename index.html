@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}</style>
+</head>
+<body>
+<title>金殿倫 Darren</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Barlow+Condensed:ital,wght@1,600;1,700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap">
+<style>
+/* VOICE occasion, quiet but proud: a speaker's card and stage deck
+   IDEA letterpress stationery from the 樂跑 brand: navy desk, cotton-paper card pressed with ink, gold foil edges
+   BOLD the card: grain, debossed name, foil frame. Everything else stays quiet.
+   COLOUR navy #202937 desk, beige #e6d7cd paper, gold #d9b25c / #e3c58a foil, action gold #f6c544 (+ #2a1f0a text) for progress
+   TYPE Noto Serif TC / Playfair display, Noto Sans TC text, Barlow Condensed italic numbers
+   LAYOUT tabs in a sliding pill; card centred; each slide gets its own composition */
+:root{
+  color-scheme:dark;
+  --bg:#202937;--bg2:#263143;--panel:#2a3445;--dark:#1d2430;
+  --paper:#e6d7cd;--paper2:#dccbbd;--ink:#f3ece4;--mute:#b9c0cc;--pink:#3c4352;
+  --gold:#d9b25c;--gold2:#e3c58a;--gold3:#a87d24;--bronze:#8a6a2c;
+  --act:#f6c544;--brown:#2a1f0a;--line:rgba(227,197,138,.26);--line2:rgba(42,31,10,.16);
+  --r1:8px;--r2:14px;--r3:999px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --foil:linear-gradient(105deg,#7d5a1e 0%,#c49a45 28%,#8a6a2c 46%,#d9b25c 64%,#7d5a1e 100%);
+  --foil-l:linear-gradient(110deg,#f6efe6 0%,#e8d3a8 38%,#d9b25c 62%,#f0dca6 80%,#c49a45 100%);
+  --grain-p:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .17 0 0 0 0 .12 0 0 0 0 .05 0 0 0 .34 -.06'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain-d:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .92 0 0 0 0 .82 0 0 0 0 .6 0 0 0 .16 -.03'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 70% at 50% -10%,var(--bg2),var(--bg) 60%),var(--bg);background-color:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 56px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.num{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:700;font-variant-numeric:tabular-nums lining-nums;letter-spacing:.005em}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+
+/* tabs: one pill, sliding gold mark */
+nav{position:relative;display:flex;gap:2px;width:fit-content;margin:0 auto 28px;padding:4px;border-radius:var(--r3);background:rgba(20,26,36,.55);box-shadow:inset 0 0 0 1px var(--line),0 10px 24px -16px rgba(0,0,0,.8)}
+nav::before{content:"";position:absolute;top:4px;bottom:4px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:var(--r3);background:linear-gradient(180deg,#f9d465,var(--act));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 4px 12px -4px rgba(246,197,68,.45)}
+nav.ready::before{transition:transform .45s var(--ease),width .45s var(--ease)}
+nav button{position:relative;font:500 15px "Noto Sans TC",sans-serif;color:var(--mute);background:transparent;border:0;border-radius:var(--r3);padding:8px 18px;cursor:pointer;display:flex;gap:7px;align-items:center;min-height:40px;transition:color .3s}
+nav button[aria-selected=true]{color:var(--brown)}
+nav:not(.ready) button[aria-selected=true]{background:var(--act)}
+nav button:not([aria-selected=true]):hover{color:var(--ink)}
+
+/* card */
+.stage{perspective:1800px;display:grid;place-items:center;padding-top:4px}
+.card{position:relative;width:min(640px,100%);aspect-ratio:9/5.4;cursor:pointer;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:var(--r2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 2px 3px rgba(0,0,0,.25),0 34px 60px -30px rgba(0,0,0,.85),0 12px 24px -18px rgba(0,0,0,.6)}
+.front{background:var(--grain-p),radial-gradient(120% 90% at 20% 0%,#efe3da,var(--paper) 55%,var(--paper2));color:#222b38;padding:clamp(20px,5.4%,40px);display:grid;grid-template-rows:auto 1fr auto}
+.front::after,.back::after{content:"";position:absolute;inset:11px;border-radius:var(--r1);pointer-events:none}
+.front::after{border:1px solid rgba(168,125,36,.5);outline:1px solid rgba(168,125,36,.22);outline-offset:3px}
+.back::after{border:1px solid var(--line);outline:1px solid rgba(227,197,138,.1);outline-offset:3px}
+.foil{background:var(--foil);background-size:220% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;transition:background-position 1.4s var(--ease)}
+.card:hover .foil,.card:focus-visible .foil{background-position:100% 0}
+.brandrow{display:flex;justify-content:space-between;align-items:center;font:700 12px "Noto Sans TC";letter-spacing:.34em}
+.name{align-self:center}
+.name h1{margin:0;font:900 clamp(40px,9.4vw,68px)/1.04 "Noto Serif TC",serif;letter-spacing:.06em;color:#232c39;
+  text-shadow:0 1px 0 rgba(255,250,242,.75),0 -1px 0 rgba(40,28,8,.22)}
+.name .en{font:italic 500 clamp(19px,3.8vw,28px)/1.2 "Playfair Display",serif;margin-top:4px;padding-bottom:2px;display:inline-block;letter-spacing:.02em}
+.role{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:clamp(13px,2.2vw,14.5px);color:var(--pink);padding-top:12px;position:relative}
+.role::before{content:"";position:absolute;top:0;left:0;width:min(220px,50%);height:1px;background:linear-gradient(90deg,rgba(168,125,36,.65),transparent)}
+.role span{display:flex;gap:6px;align-items:center}
+.role svg{color:var(--gold3)}
+.back{transform:rotateY(180deg);background:var(--grain-d),radial-gradient(110% 90% at 85% 0%,#273246,var(--dark) 60%);padding:clamp(20px,5.4%,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(14px,4%,28px);align-items:center}
+.motto{font:700 clamp(21px,4.2vw,32px)/1.32 "Noto Serif TC",serif;letter-spacing:.03em;background:var(--foil-l);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:clamp(0px,3%,18px);border-right:1px solid var(--line)}
+.links{display:grid;font-size:clamp(13px,2.2vw,15px)}
+.links div{display:flex;gap:10px;align-items:center;overflow-wrap:anywhere;padding:clamp(6px,1.6vw,10px) 0}
+.links div+div{border-top:1px solid rgba(227,197,138,.14)}
+.links svg{color:var(--gold)}
+.hint{display:flex;justify-content:center;margin-top:16px}
+.hint button{background:transparent;border:1px solid var(--line);color:var(--gold2);border-radius:var(--r3);width:44px;height:44px;display:grid;place-items:center;cursor:pointer;transition:transform .2s,border-color .3s}
+.hint button:hover{border-color:var(--gold)}
+.hint button:active{transform:scale(.92) rotate(-30deg)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;margin:20px auto 0;border-radius:12px;background:rgba(29,36,48,.7);box-shadow:inset 0 0 0 1px rgba(227,197,138,.14)}
+.fig3{padding:12px 14px;display:flex;gap:10px;align-items:center}
+.fig3+.fig3{border-left:1px solid rgba(227,197,138,.14)}
+.fig3 .num{font-size:30px;color:var(--act);line-height:1;white-space:nowrap}
+.fig3 small{font-size:13px;color:var(--mute);line-height:1.3}
+
+/* deck */
+.deck{position:relative;max-width:1100px;margin:0 auto;border-radius:var(--r2);overflow:hidden;box-shadow:0 34px 60px -32px rgba(0,0,0,.85),0 0 0 1px rgba(227,197,138,.12)}
+.slide{container-type:inline-size;aspect-ratio:16/9;position:relative;overflow:hidden;background:var(--grain-d),radial-gradient(120% 100% at 100% 0%,#283347,var(--dark) 58%);padding:6% 6.5%;display:none;flex-direction:column;justify-content:center;gap:clamp(8px,2.2cqi,24px)}
+.slide.on{display:flex;animation:sIn .6s var(--ease) both}
+.slide.on>*{animation:rise .7s var(--ease) both}
+.slide.on>:nth-child(2){animation-delay:.05s}.slide.on>:nth-child(3){animation-delay:.11s}.slide.on>:nth-child(4){animation-delay:.17s}.slide.on>:nth-child(5){animation-delay:.23s}
+.slide.on>.speed{animation:fade 1s ease both}
+@keyframes sIn{from{opacity:0;transform:translateX(calc(var(--dir,1)*3%))}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.slide.paper{background:var(--grain-p),radial-gradient(120% 100% at 0% 0%,#efe3da,var(--paper) 55%,var(--paper2));color:#222b38}
+.slide h2{margin:0;font:900 clamp(24px,5.4cqi,64px)/1.14 "Noto Serif TC",serif;letter-spacing:.03em}
+.slide.paper h2{text-shadow:0 1px 0 rgba(255,250,242,.6)}
+.slide h3{margin:0;font:500 clamp(13px,2.1cqi,25px)/1.4 "Noto Sans TC";color:var(--gold2);letter-spacing:.04em}
+.slide.paper h3{color:var(--bronze)}
+.slide p{margin:0;font-size:clamp(13px,1.9cqi,22px);color:var(--mute);max-width:46em;line-height:1.6}
+.slide.paper p{color:var(--pink)}
+.speed{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(-62deg,transparent 0 46px,rgba(246,197,68,.07) 46px 47.5px);-webkit-mask:linear-gradient(100deg,transparent 35%,#000 85%);mask:linear-gradient(100deg,transparent 35%,#000 85%)}
+.rule{width:clamp(36px,7cqi,80px);height:2px;background:var(--foil-l);border-radius:2px}
+.paper .rule{background:var(--foil)}
+
+/* 1 title: anchored low-left */
+.s-title{justify-content:flex-end}
+.s-title h2{font-size:clamp(40px,10.5cqi,128px);line-height:1.02;letter-spacing:.02em;background:linear-gradient(180deg,#fbf6ef 30%,#e8d3a8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.s-title p{font-size:clamp(13px,2.1cqi,24px)}
+/* 2 two identities side by side */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(4px,1.4cqi,16px);border-top:1px solid var(--line2)}
+.duo>div{padding:clamp(10px,2.2cqi,26px) clamp(0px,2.4cqi,28px) 0 0;display:grid;gap:clamp(4px,.9cqi,10px);align-content:start}
+.duo>div+div{padding-left:clamp(12px,2.4cqi,28px);border-left:1px solid var(--line2)}
+.duo svg.i{width:clamp(20px,3cqi,34px);height:clamp(20px,3cqi,34px);color:var(--gold3)}
+.duo b{font:700 clamp(17px,2.9cqi,34px)/1.2 "Noto Serif TC",serif;color:var(--bronze)}
+.duo span{font-size:clamp(13px,1.9cqi,22px);color:var(--pink);line-height:1.5}
+@container (max-width:400px){.duo{grid-template-columns:1fr}.duo>div+div{border-left:0;padding-left:0;border-top:1px solid var(--line2);margin-top:12px}}
+/* 3 figures on hairline columns */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);padding-block:clamp(10px,2cqi,22px)}
+.kpi{padding-inline:clamp(8px,2cqi,22px)}
+.kpi:first-child{padding-left:0}
+.kpi+.kpi{border-left:1px solid rgba(227,197,138,.14)}
+.kpi .num{font-size:clamp(34px,7.4cqi,92px);line-height:.95;color:var(--act);display:block}
+.kpi div:last-child{font-size:clamp(12px,1.6cqi,19px);color:var(--mute);margin-top:4px;line-height:1.35}
+@container (max-width:430px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.kpi:nth-child(3){padding-left:0;border-left:0}}
+/* 4 before / after */
+.ba{display:flex;flex-wrap:wrap;gap:clamp(8px,2.4cqi,30px);align-items:center;margin-block:clamp(0px,1cqi,12px)}
+.ba .num{font-size:clamp(38px,9cqi,112px);line-height:1}
+.ba .old{color:#8b7f74;text-decoration:line-through;text-decoration-thickness:.06em;text-decoration-color:rgba(139,127,116,.8)}
+.ba .new{color:var(--gold3);text-shadow:0 1px 0 rgba(255,250,242,.6)}
+.ba svg.i{width:clamp(26px,4.6cqi,56px);height:clamp(26px,4.6cqi,56px);color:var(--gold3);stroke-width:1.6}
+/* 5 award: centred */
+.s-award{align-items:center;text-align:center}
+.s-award .medal{width:clamp(40px,7cqi,84px);height:clamp(40px,7cqi,84px);color:var(--gold);stroke-width:1.2}
+.s-award h2{background:var(--foil-l);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s-award p:first-of-type{font-family:"Noto Serif TC",serif;color:var(--ink);max-width:30em}
+/* 6 list with hairlines */
+.list{display:grid;border-top:1px solid var(--line)}
+.list>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:clamp(10px,2.4cqi,28px);align-items:baseline;padding-block:clamp(10px,2cqi,22px);border-bottom:1px solid var(--line)}
+.list b{font:700 clamp(16px,2.6cqi,30px)/1.3 "Noto Serif TC",serif;color:var(--gold2)}
+.list span{font-size:clamp(13px,2cqi,23px);color:var(--mute)}
+@container (max-width:380px){.list>div{grid-template-columns:1fr;gap:2px}}
+/* 7 closing: centred letterpress */
+.s-end{align-items:center;text-align:center}
+.s-end h2{font-size:clamp(32px,7.4cqi,88px);color:#232c39;text-shadow:0 1px 0 rgba(255,250,242,.8),0 -1px 0 rgba(40,28,8,.2)}
+.s-end p{font:italic 500 clamp(15px,2.4cqi,28px) "Noto Serif TC","Playfair Display",serif;color:var(--bronze)}
+
+.pg{position:absolute;right:clamp(12px,3%,28px);bottom:clamp(10px,2.6%,22px);font:600 14px "Barlow Condensed";font-style:italic;color:#8b93a3;letter-spacing:.12em;z-index:2}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(139,147,163,.18);z-index:2}
+.bar i{display:block;height:100%;width:var(--p,0);background:var(--act);box-shadow:0 0 10px rgba(246,197,68,.6);transition:width .5s var(--ease)}
+.ctl{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.ctl button{width:44px;height:44px;border-radius:var(--r3);border:1px solid var(--line);background:rgba(42,52,69,.7);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s,border-color .3s,background .3s}
+.ctl button:hover{border-color:var(--gold)}
+.ctl button:active{transform:scale(.92)}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl #next{background:var(--act);color:var(--brown);border-color:var(--act)}
+.deck:fullscreen{max-width:none;background:#141a24;display:grid;place-items:center;border-radius:0;box-shadow:none}
+.deck:fullscreen .slide{width:min(100vw,177.78vh);aspect-ratio:16/9}
+
+/* script */
+.seg{position:relative;display:flex;gap:2px;width:fit-content;margin:0 auto 18px;padding:3px;border-radius:var(--r3);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{font:500 14px "Noto Sans TC";border:0;background:transparent;color:var(--mute);border-radius:var(--r3);padding:7px 16px;cursor:pointer;min-height:38px;transition:background .3s,color .3s}
+.seg button[aria-pressed=true]{background:var(--paper);color:#222b38}
+.script{max-width:720px;margin:0 auto;background:var(--grain-p),radial-gradient(120% 80% at 0% 0%,#efe3da,var(--paper) 60%,var(--paper2));color:#222b38;border-radius:var(--r2);padding:clamp(20px,4.4vw,38px);box-shadow:0 30px 50px -30px rgba(0,0,0,.8);position:relative}
+.script::after{content:"";position:absolute;inset:9px;border:1px solid rgba(168,125,36,.3);border-radius:var(--r1);pointer-events:none}
+.script p{margin:0 0 14px;font-size:17px;line-height:1.9}
+.script p:last-child{margin-bottom:0}
+.script p b{color:#6e5016;font-weight:700;background:linear-gradient(transparent 64%,rgba(217,178,92,.32) 0);padding:0 1px}
+.script .cue{font:600 13px "Noto Sans TC";color:var(--bronze);margin:22px 0 8px;display:flex;gap:6px;align-items:center}
+.script .cue::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(168,125,36,.4),transparent);margin-left:6px}
+.script .cue:first-child{margin-top:0}
+.time{text-align:center;color:var(--mute);font-size:13px;margin-top:12px}
+
+@media(max-width:600px){
+  .card{aspect-ratio:9/6.2}
+  .back{grid-template-columns:1fr;gap:6px;align-content:center}
+  .motto{font-size:20px;border-right:0;padding-right:0}
+  .figs{grid-template-columns:1fr}
+  .fig3+.fig3{border-left:0;border-top:1px solid rgba(227,197,138,.14)}
+  .fig3 .num{font-size:28px;min-width:5.2em}
+  .slide{aspect-ratio:4/5;padding:9% 7.5%}
+  .script p{font-size:16px}
+}
+@media (orientation:portrait){.deck:fullscreen .slide{aspect-ratio:4/5;width:min(100vw,80vh)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h6M7 14h4"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 8l4 2-4 2zM8 20h8"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="i-run" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="M8 21l3-6 3 2v4M6 12l3-4 5 1 3 4M11 15l-1-4"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-11 6"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></symbol>
+<symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2M20 4v5h-5M4 20v-5h5"/></symbol>
+<symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 6.5l.9 1.7 1.9.3-1.4 1.3.3 1.9-1.7-.9-1.7.9.3-1.9-1.4-1.3 1.9-.3z"/><path d="M9 13.5L7.5 21l4.5-2.5 4.5 2.5L15 13.5"/><path d="M4.5 4.5c-1.6 2.4-1.6 6 .5 8.6M19.5 4.5c1.6 2.4 1.6 6-.5 8.6"/></symbol>
+</svg>
+
+<div class="wrap">
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-v="card"><svg class="i"><use href="#i-card"/></svg>名片</button>
+  <button role="tab" aria-selected="false" data-v="deck"><svg class="i"><use href="#i-play"/></svg>上台</button>
+  <button role="tab" aria-selected="false" data-v="script"><svg class="i"><use href="#i-mic"/></svg>講稿</button>
+</nav>
+
+<section id="v-card">
+  <div class="stage">
+    <div class="card" id="card" tabindex="0" aria-label="名片，點一下翻面">
+      <div class="face front">
+        <div class="brandrow"><span class="foil">FUN RUN</span><span class="foil">FJU IM</span></div>
+        <div class="name"><h1>金殿倫</h1><div class="en foil">Darren</div></div>
+        <div class="role">
+          <span><svg class="i"><use href="#i-cap"/></svg>輔仁大學資管系 大四</span>
+          <span><svg class="i"><use href="#i-code"/></svg>樂跑 Fun Run 開發者</span>
+          <span><svg class="i"><use href="#i-run"/></svg>半馬跑者</span>
+        </div>
+      </div>
+      <div class="face back">
+        <div class="motto">用 AI 把麻煩<br>變成流程</div>
+        <div class="links">
+          <div><svg class="i"><use href="#i-phone"/></svg>App Store 搜尋「樂跑」</div>
+          <div><svg class="i"><use href="#i-git"/></svg>github.com/darrenk1201</div>
+          <div><svg class="i"><use href="#i-mail"/></svg>frun72221@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hint"><button id="flipBtn" aria-label="翻面"><svg class="i"><use href="#i-flip"/></svg></button></div>
+  <div class="figs">
+    <div class="fig3"><span class="num">7 週</span><small>獨立開發<br>上架 App Store</small></div>
+    <div class="fig3"><span class="num">2.5天→1.5h</span><small>實習<br>AI 比對物料</small></div>
+    <div class="fig3"><span class="num">ICIM</span><small>2026<br>最佳論文獎</small></div>
+  </div>
+</section>
+
+<section id="v-deck" hidden>
+  <div class="deck" id="deck">
+    <div class="slide s-title on"><div class="speed"></div>
+      <div class="rule"></div>
+      <h3>大家好，我是</h3>
+      <h2>金殿倫 Darren</h2>
+      <p>輔仁大學資訊管理學系 大四</p>
+    </div>
+    <div class="slide paper">
+      <h3>兩個身分</h3>
+      <h2>跑者・開發者</h2>
+      <div class="duo">
+        <div><svg class="i"><use href="#i-run"/></svg><b>跑者</b><span>長榮航空城市觀光馬拉松半馬，連跑兩年</span></div>
+        <div><svg class="i"><use href="#i-code"/></svg><b>開發者</b><span>一個人做出上架的跑步 App</span></div>
+      </div>
+    </div>
+    <div class="slide"><div class="speed"></div>
+      <h3>樂跑 Fun Run</h3>
+      <h2>為新手跑者做的 App</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="num">7</div><div>週，從開工到上架</div></div>
+        <div class="kpi"><div class="num">211</div><div>次 commit</div></div>
+        <div class="kpi"><div class="num">4.5萬</div><div>行程式碼</div></div>
+        <div class="kpi"><div class="num">1.1</div><div>iOS 版本已上架</div></div>
+      </div>
+      <p>語音教練帶跑・台灣賽事・Apple Watch 匯入・跑團教練工具</p>
+    </div>
+    <div class="slide paper">
+      <h3>金寶電子 品質部門實習・2026 暑假</h3>
+      <h2>用 AI 把手工變成流程</h2>
+      <div class="ba"><div class="num old">2.5 天</div><svg class="i"><use href="#i-r"/></svg><div class="num new">1.5 小時</div></div>
+      <p>3,000 筆物料比對。另外用本地 AI 做離線料號處理器，機密資料不外流。</p>
+    </div>
+    <div class="slide s-award"><div class="speed"></div>
+      <svg class="i medal"><use href="#i-award"/></svg>
+      <h3>學術</h3>
+      <h2>ICIM 2026 最佳論文獎</h2>
+      <p>〈基於生成式 AI 之大學入學面試模擬系統與個人化回饋機制研究〉</p>
+      <p>專題 LUMINew 模擬面試平台，獲系上專題佳作</p>
+    </div>
+    <div class="slide">
+      <h3>下班後的作品</h3>
+      <h2>把生活的麻煩寫成程式</h2>
+      <div class="list">
+        <div><b>代購 AI 系統</b><span>LINE 自動報價，AI 不碰金額</span></div>
+        <div><b>台股訊號助理</b><span>每天收盤自動分析與提醒</span></div>
+      </div>
+    </div>
+    <div class="slide paper s-end">
+      <h2>用 AI 把麻煩<br>變成流程</h2>
+      <div class="rule"></div>
+      <h3>App Store 搜尋「樂跑」・github.com/darrenk1201</h3>
+      <p>謝謝大家</p>
+    </div>
+    <div class="pg" id="pg"></div>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+  <div class="ctl">
+    <button id="prev" aria-label="上一張"><svg class="i"><use href="#i-l"/></svg></button>
+    <button id="full" aria-label="全螢幕"><svg class="i"><use href="#i-full"/></svg></button>
+    <button id="next" aria-label="下一張"><svg class="i"><use href="#i-r"/></svg></button>
+  </div>
+</section>
+
+<section id="v-script" hidden>
+  <div class="seg">
+    <button aria-pressed="true" data-s="s1">1 分鐘</button>
+    <button aria-pressed="false" data-s="s3">3 分鐘</button>
+  </div>
+  <div class="script" id="s1">
+    <p>大家好，我是<b>金殿倫</b>，英文名字 Darren，現在是輔仁大學資管系大四。</p>
+    <p>我有兩個身分：<b>跑者和開發者</b>。</p>
+    <p>因為喜歡跑步，我一個人用 AI 工具，花七週做出跑步 App<b>「樂跑」</b>，已經在 App Store 上架。</p>
+    <p>暑假在金寶電子品質部門實習，我用 AI 把原本要<b>兩天半</b>的物料比對，縮短到<b>一個半小時</b>。</p>
+    <p>我的論文也拿到 <b>ICIM 2026 最佳論文獎</b>。</p>
+    <p>我相信一件事：<b>用 AI 把麻煩變成流程</b>。歡迎大家下載樂跑，一起跑步喔！謝謝大家。</p>
+  </div>
+  <div class="script" id="s3" hidden>
+    <div class="cue"><svg class="i"><use href="#i-clock"/></svg>開場・20 秒</div>
+    <p>大家好，我是<b>金殿倫</b>，大家可以叫我 Darren。我是輔仁大學資管系大四的學生。用兩個詞介紹自己，就是<b>跑者和開發者</b>。</p>
+    <div class="cue"><svg class="i"><use href="#i-clock"/></svg>樂跑・50 秒</div>
+    <p>先說跑者。我從高中慢跑社開始跑，這兩年都跑了長榮航空城市觀光馬拉松的半馬。跑久了發現，新手最需要的不是更多數據，而是有人帶、有人陪。</p>
+    <p>所以我決定自己做一個 App。從 10 月開工，七週、<b>兩百多次 commit、四萬多行程式</b>，一個人從設計、開發到送審，把<b>「樂跑 Fun Run」</b>送上了 App Store。它有語音教練帶跑、台灣賽事資訊、Apple Watch 匯入，還有給跑團教練用的工具。</p>
+    <div class="cue"><svg class="i"><use href="#i-clock"/></svg>實習與學術・50 秒</div>
+    <p>再說開發者。今年暑假我在<b>金寶電子品質部門</b>實習。品質部門的世界幾乎是用縮寫堆出來的，一開始很陌生，但越拆越有成就感。</p>
+    <p>我發現很多工作是重複的手動比對，所以用 AI 寫工具：三千筆物料資料，原本人工要<b>兩天半</b>，後來<b>一個半小時</b>完成。為了保護公司機密，我還在本機架了離線 AI，資料完全不出公司。</p>
+    <p>在學校，我們的模擬面試平台 LUMINew 拿到系上專題佳作，相關論文也獲得 <b>ICIM 2026 最佳論文獎</b>。</p>
+    <div class="cue"><svg class="i"><use href="#i-clock"/></svg>下班後・30 秒</div>
+    <p>下班後，我也把生活裡的麻煩寫成程式：幫自己的代購生意做了 LINE 自動報價系統，價格一律由人確認，AI 不碰金額；還寫了一個每天收盤自動分析的台股助理。</p>
+    <div class="cue"><svg class="i"><use href="#i-clock"/></svg>結尾・20 秒</div>
+    <p>這些經驗讓我相信一句話：<b>用 AI 把麻煩變成流程</b>。如果你也喜歡跑步，歡迎在 App Store 搜尋「樂跑」，我們一起跑喔！謝謝大家。</p>
+  </div>
+  <div class="time" id="tm"></div>
+</section>
+</div>
+
+<script>
+{
+  const views=['card','deck','script'];
+  const nav=document.querySelector('nav');
+  const tabs=[...nav.querySelectorAll('button')];
+  const mark=()=>{const b=tabs.find(t=>t.getAttribute('aria-selected')==='true');if(!b||!b.offsetWidth)return;nav.style.setProperty('--x',b.offsetLeft+'px');nav.style.setProperty('--w',b.offsetWidth+'px')};
+  const show=v=>{tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));views.forEach(x=>document.getElementById('v-'+x).hidden=x!==v);mark()};
+  tabs.forEach(b=>b.onclick=()=>{show(b.dataset.v);history.replaceState(null,'','#'+b.dataset.v)});
+  const h=location.hash.slice(1);show(views.includes(h)?h:'card');
+  requestAnimationFrame(()=>nav.classList.add('ready'));
+  addEventListener('resize',mark);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mark);
+  const card=document.getElementById('card');
+  const flip=()=>card.classList.toggle('flip');
+  card.onclick=flip;document.getElementById('flipBtn').onclick=flip;
+  card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
+  const slides=[...document.querySelectorAll('.slide')];let i=0;
+  const pg=document.getElementById('pg');const bar=document.getElementById('bar');
+  const deck=document.getElementById('deck');
+  const prev=document.getElementById('prev'),next=document.getElementById('next');
+  const go=n=>{const t=Math.max(0,Math.min(slides.length-1,n));deck.style.setProperty('--dir',t<i?-1:1);i=t;slides.forEach((s,k)=>s.classList.toggle('on',k===i));pg.textContent=(i+1)+' / '+slides.length;bar.style.setProperty('--p',((i+1)/slides.length*100)+'%');prev.disabled=i===0;next.disabled=i===slides.length-1};
+  go(0);
+  prev.onclick=()=>go(i-1);
+  next.onclick=()=>go(i+1);
+  deck.onclick=e=>{if(document.fullscreenElement)go(e.clientX<innerWidth/3?i-1:i+1)};
+  document.getElementById('full').onclick=()=>{try{deck.requestFullscreen().catch(()=>{})}catch(e){}};
+  document.addEventListener('keydown',e=>{if(document.getElementById('v-deck').hidden)return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(i-1)}});
+  let sx=null;deck.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  deck.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(d<0?i+1:i-1);sx=null});
+  const segs=[...document.querySelectorAll('.seg button')];const tm=document.getElementById('tm');
+  const setS=id=>{segs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===id));['s1','s3'].forEach(x=>document.getElementById(x).hidden=x!==id);const n=document.getElementById(id).innerText.replace(/\s/g,'').length;tm.textContent='約 '+n+' 字，正常語速約 '+Math.round(n/4)+' 秒'};
+  segs.forEach(b=>b.onclick=()=>setS(b.dataset.s));setS('s1');
+}
+</script>
+
+</body>
+</html>
