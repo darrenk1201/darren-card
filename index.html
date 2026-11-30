@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>body{margin:0}</style>
+<style>body{margin:0}.script b{white-space:nowrap}
+</style>
 </head>
 <body>
 <title>金殿倫 Darren</title>
@@ -48,7 +49,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
 
 /* card */
 .stage{perspective:1800px;display:grid;place-items:center;padding-top:4px}
-.card{position:relative;width:min(640px,100%);aspect-ratio:9/5.4;cursor:pointer;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.card{position:relative;border-radius:var(--r2);width:min(640px,100%);aspect-ratio:9/5.4;cursor:pointer;transform-style:preserve-3d;transition:transform .9s var(--ease)}
 .card.flip{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:var(--r2);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
   box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 2px 3px rgba(0,0,0,.25),0 34px 60px -30px rgba(0,0,0,.85),0 12px 24px -18px rgba(0,0,0,.6)}
@@ -78,9 +79,9 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
 .hint button:hover{border-color:var(--gold)}
 .hint button:active{transform:scale(.92) rotate(-30deg)}
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;margin:20px auto 0;border-radius:12px;background:rgba(29,36,48,.7);box-shadow:inset 0 0 0 1px rgba(227,197,138,.14)}
-.fig3{padding:12px 14px;display:flex;gap:10px;align-items:center}
+.fig3{padding:14px 16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .fig3+.fig3{border-left:1px solid rgba(227,197,138,.14)}
-.fig3 .num{font-size:30px;color:var(--act);line-height:1;white-space:nowrap}
+.fig3 .num{font-size:clamp(24px,3.2vw,30px);color:var(--act);line-height:1;white-space:nowrap}
 .fig3 small{font-size:13px;color:var(--mute);line-height:1.3}
 
 /* deck */
@@ -178,6 +179,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
   .motto{font-size:20px;border-right:0;padding-right:0}
   .figs{grid-template-columns:1fr}
   .fig3+.fig3{border-left:0;border-top:1px solid rgba(227,197,138,.14)}
+  .fig3{flex-direction:row;align-items:center;gap:12px}
   .fig3 .num{font-size:28px;min-width:5.2em}
   .slide{aspect-ratio:4/5;padding:9% 7.5%}
   .script p{font-size:16px}
@@ -186,6 +188,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+.script b{white-space:nowrap}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -216,7 +219,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
 
 <section id="v-card">
   <div class="stage">
-    <div class="card" id="card" tabindex="0" aria-label="名片，點一下翻面">
+    <div class="card" id="bizcard" tabindex="0" aria-label="名片，點一下翻面">
       <div class="face front">
         <div class="brandrow"><span class="foil">FUN RUN</span><span class="foil">FJU IM</span></div>
         <div class="name"><h1>金殿倫</h1><div class="en foil">Darren</div></div>
@@ -229,7 +232,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
       <div class="face back">
         <div class="motto">用 AI 把麻煩<br>變成流程</div>
         <div class="links">
-          <div><svg class="i"><use href="#i-phone"/></svg>App Store 搜尋「樂跑」</div>
+          <div><svg class="i"><use href="#i-phone"/></svg>App&nbsp;Store 搜尋「樂跑」</div>
           <div><svg class="i"><use href="#i-git"/></svg>github.com/darrenk1201</div>
           <div><svg class="i"><use href="#i-mail"/></svg>frun72221@gmail.com</div>
         </div>
@@ -238,7 +241,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
   </div>
   <div class="hint"><button id="flipBtn" aria-label="翻面"><svg class="i"><use href="#i-flip"/></svg></button></div>
   <div class="figs">
-    <div class="fig3"><span class="num">7 週</span><small>獨立開發<br>上架 App Store</small></div>
+    <div class="fig3"><span class="num">7 週</span><small>獨立開發<br>上架 App&nbsp;Store</small></div>
     <div class="fig3"><span class="num">2.5天→1.5h</span><small>實習<br>AI 比對物料</small></div>
     <div class="fig3"><span class="num">ICIM</span><small>2026<br>最佳論文獎</small></div>
   </div>
@@ -269,7 +272,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
         <div class="kpi"><div class="num">4.5萬</div><div>行程式碼</div></div>
         <div class="kpi"><div class="num">1.1</div><div>iOS 版本已上架</div></div>
       </div>
-      <p>語音教練帶跑・台灣賽事・Apple Watch 匯入・跑團教練工具</p>
+      <p>語音教練帶跑・台灣賽事・Apple&nbsp;Watch 匯入・跑團教練工具</p>
     </div>
     <div class="slide paper">
       <h3>金寶電子 品質部門實習・2026 暑假</h3>
@@ -295,7 +298,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
     <div class="slide paper s-end">
       <h2>用 AI 把麻煩<br>變成流程</h2>
       <div class="rule"></div>
-      <h3>App Store 搜尋「樂跑」・github.com/darrenk1201</h3>
+      <h3>App&nbsp;Store 搜尋「樂跑」・github.com/darrenk1201</h3>
       <p>謝謝大家</p>
     </div>
     <div class="pg" id="pg"></div>
@@ -316,7 +319,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
   <div class="script" id="s1">
     <p>大家好，我是<b>金殿倫</b>，英文名字 Darren，現在是輔仁大學資管系大四。</p>
     <p>我有兩個身分：<b>跑者和開發者</b>。</p>
-    <p>因為喜歡跑步，我一個人用 AI 工具，花七週做出跑步 App<b>「樂跑」</b>，已經在 App Store 上架。</p>
+    <p>因為喜歡跑步，我一個人用 AI 工具，花七週做出跑步 App<b>「樂跑」</b>，已經在 App&nbsp;Store 上架。</p>
     <p>暑假在金寶電子品質部門實習，我用 AI 把原本要<b>兩天半</b>的物料比對，縮短到<b>一個半小時</b>。</p>
     <p>我的論文也拿到 <b>ICIM 2026 最佳論文獎</b>。</p>
     <p>我相信一件事：<b>用 AI 把麻煩變成流程</b>。歡迎大家下載樂跑，一起跑步喔！謝謝大家。</p>
@@ -326,7 +329,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
     <p>大家好，我是<b>金殿倫</b>，大家可以叫我 Darren。我是輔仁大學資管系大四的學生。用兩個詞介紹自己，就是<b>跑者和開發者</b>。</p>
     <div class="cue"><svg class="i"><use href="#i-clock"/></svg>樂跑・50 秒</div>
     <p>先說跑者。我從高中慢跑社開始跑，這兩年都跑了長榮航空城市觀光馬拉松的半馬。跑久了發現，新手最需要的不是更多數據，而是有人帶、有人陪。</p>
-    <p>所以我決定自己做一個 App。從 10 月開工，七週、<b>兩百多次 commit、四萬多行程式</b>，一個人從設計、開發到送審，把<b>「樂跑 Fun Run」</b>送上了 App Store。它有語音教練帶跑、台灣賽事資訊、Apple Watch 匯入，還有給跑團教練用的工具。</p>
+    <p>所以我決定自己做一個 App。從 10 月開工，七週、<b>兩百多次 commit、四萬多行程式</b>，一個人從設計、開發到送審，把<b>「樂跑 Fun Run」</b>送上了 App&nbsp;Store。它有語音教練帶跑、台灣賽事資訊、Apple&nbsp;Watch 匯入，還有給跑團教練用的工具。</p>
     <div class="cue"><svg class="i"><use href="#i-clock"/></svg>實習與學術・50 秒</div>
     <p>再說開發者。今年暑假我在<b>金寶電子品質部門</b>實習。品質部門的世界幾乎是用縮寫堆出來的，一開始很陌生，但越拆越有成就感。</p>
     <p>我發現很多工作是重複的手動比對，所以用 AI 寫工具：三千筆物料資料，原本人工要<b>兩天半</b>，後來<b>一個半小時</b>完成。為了保護公司機密，我還在本機架了離線 AI，資料完全不出公司。</p>
@@ -334,7 +337,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
     <div class="cue"><svg class="i"><use href="#i-clock"/></svg>下班後・30 秒</div>
     <p>下班後，我也把生活裡的麻煩寫成程式：幫自己的代購生意做了 LINE 自動報價系統，價格一律由人確認，AI 不碰金額；還寫了一個每天收盤自動分析的台股助理。</p>
     <div class="cue"><svg class="i"><use href="#i-clock"/></svg>結尾・20 秒</div>
-    <p>這些經驗讓我相信一句話：<b>用 AI 把麻煩變成流程</b>。如果你也喜歡跑步，歡迎在 App Store 搜尋「樂跑」，我們一起跑喔！謝謝大家。</p>
+    <p>這些經驗讓我相信一句話：<b>用 AI 把麻煩變成流程</b>。如果你也喜歡跑步，歡迎在 App&nbsp;Store 搜尋「樂跑」，我們一起跑喔！謝謝大家。</p>
   </div>
   <div class="time" id="tm"></div>
 </section>
@@ -352,7 +355,7 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
   requestAnimationFrame(()=>nav.classList.add('ready'));
   addEventListener('resize',mark);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(mark);
-  const card=document.getElementById('card');
+  const card=document.getElementById('bizcard');
   const flip=()=>card.classList.toggle('flip');
   card.onclick=flip;document.getElementById('flipBtn').onclick=flip;
   card.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};
