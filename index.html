@@ -148,6 +148,27 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
 .s-end p{font:italic 500 clamp(15px,2.4cqi,28px) "Noto Serif TC","Playfair Display",serif;color:var(--bronze)}
 
 .pg{position:absolute;right:clamp(12px,3%,28px);bottom:clamp(10px,2.6%,22px);font:600 14px "Barlow Condensed";font-style:italic;color:#8b93a3;letter-spacing:.12em;z-index:2}
+.s-one{justify-content:flex-end}
+.s-one h2{font-size:clamp(36px,8.4cqi,108px);line-height:1.02;letter-spacing:.02em;background:linear-gradient(180deg,#fbf6ef 30%,#e8d3a8);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.04em}
+.s-one .who{display:flex;flex-wrap:wrap;gap:6px clamp(12px,2.6cqi,30px);font-size:clamp(13px,1.9cqi,22px);color:var(--mute);max-width:none}
+.s-one .who span{display:flex;gap:8px;align-items:center;white-space:nowrap}
+.s-one .who svg.i{color:var(--gold2);width:1.1em;height:1.1em}
+.s-one .kpis{margin-top:clamp(2px,1cqi,12px)}
+.s-one .kpi .num{font-size:clamp(28px,6cqi,76px)}
+.s-two{justify-content:center;gap:clamp(18px,5.4cqi,64px)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair>div{display:grid;gap:clamp(6px,1.2cqi,14px);align-content:start;padding-right:clamp(10px,3cqi,36px)}
+.pair>div+div{padding-left:clamp(10px,3cqi,36px);padding-right:0;border-left:1px solid var(--line2)}
+.s-two .ba{margin:0;gap:clamp(6px,1.4cqi,16px)}
+.s-two .ba .num{font-size:clamp(28px,6.4cqi,84px)}
+.s-two .ba svg.i{width:clamp(20px,3cqi,36px);height:clamp(20px,3cqi,36px)}
+.award{display:flex;gap:clamp(8px,1.6cqi,18px);align-items:center}
+.award .medal{width:clamp(36px,5.6cqi,68px);height:clamp(36px,5.6cqi,68px);color:var(--gold3);stroke-width:1.3}
+.award b{font:900 clamp(20px,4cqi,50px)/1.15 "Noto Serif TC",serif;color:#232c39}
+.closing{border-top:1px solid var(--line2);padding-top:clamp(10px,2.4cqi,28px);display:grid;gap:clamp(4px,1cqi,12px)}
+.closing h2{font-size:clamp(26px,5.2cqi,64px);color:#232c39;text-shadow:0 1px 0 rgba(255,250,242,.8),0 -1px 0 rgba(40,28,8,.2)}
+.closing p{color:var(--bronze);max-width:none}
+@container (max-width:560px){.pair{grid-template-columns:1fr;gap:16px}.pair>div,.pair>div+div{padding:0;border:0}.s-one .kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}.s-one .kpi:nth-child(3){border-left:0;padding-left:0}}
 .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(139,147,163,.18);z-index:2}
 .bar i{display:block;height:100%;width:var(--p,0);background:var(--act);box-shadow:0 0 10px rgba(246,197,68,.6);transition:width .5s var(--ease)}
 .ctl{display:flex;justify-content:center;gap:10px;margin-top:16px}
@@ -249,57 +270,35 @@ nav button:not([aria-selected=true]):hover{color:var(--ink)}
 
 <section id="v-deck" hidden>
   <div class="deck" id="deck">
-    <div class="slide s-title on"><div class="speed"></div>
+    <div class="slide s-one on"><div class="speed"></div>
       <div class="rule"></div>
       <h3>大家好，我是</h3>
       <h2>金殿倫 Darren</h2>
-      <p>輔仁大學資訊管理學系 大四</p>
-    </div>
-    <div class="slide paper">
-      <h3>兩個身分</h3>
-      <h2>跑者・開發者</h2>
-      <div class="duo">
-        <div><svg class="i"><use href="#i-run"/></svg><b>跑者</b><span>長榮航空城市觀光馬拉松半馬，連跑兩年</span></div>
-        <div><svg class="i"><use href="#i-code"/></svg><b>開發者</b><span>一個人做出上架的跑步 App</span></div>
-      </div>
-    </div>
-    <div class="slide"><div class="speed"></div>
-      <h3>樂跑 Fun Run</h3>
-      <h2>為新手跑者做的 App</h2>
+      <p class="who"><span><svg class="i"><use href="#i-cap"/></svg>輔大資管 大四</span><span><svg class="i"><use href="#i-run"/></svg>半馬跑者</span><span><svg class="i"><use href="#i-code"/></svg>樂跑 Fun Run 開發者</span></p>
       <div class="kpis">
         <div class="kpi"><div class="num">7</div><div>週，從開工到上架</div></div>
         <div class="kpi"><div class="num">211</div><div>次 commit</div></div>
         <div class="kpi"><div class="num">4.5萬</div><div>行程式碼</div></div>
         <div class="kpi"><div class="num">1.1</div><div>iOS 版本已上架</div></div>
       </div>
-      <p>語音教練帶跑・台灣賽事・Apple&nbsp;Watch 匯入・跑團教練工具</p>
     </div>
-    <div class="slide paper">
-      <h3>金寶電子 品質部門實習・2026 暑假</h3>
-      <h2>用 AI 把手工變成流程</h2>
-      <div class="ba"><div class="num old">2.5 天</div><svg class="i"><use href="#i-r"/></svg><div class="num new">1.5 小時</div></div>
-      <p>3,000 筆物料比對。另外用本地 AI 做離線料號處理器，機密資料不外流。</p>
-    </div>
-    <div class="slide s-award"><div class="speed"></div>
-      <svg class="i medal"><use href="#i-award"/></svg>
-      <h3>學術</h3>
-      <h2>ICIM 2026 最佳論文獎</h2>
-      <p>〈基於生成式 AI 之大學入學面試模擬系統與個人化回饋機制研究〉</p>
-      <p>專題 LUMINew 模擬面試平台，獲系上專題佳作</p>
-    </div>
-    <div class="slide">
-      <h3>下班後的作品</h3>
-      <h2>把生活的麻煩寫成程式</h2>
-      <div class="list">
-        <div><b>代購 AI 系統</b><span>LINE 自動報價，AI 不碰金額</span></div>
-        <div><b>台股訊號助理</b><span>每天收盤自動分析與提醒</span></div>
+    <div class="slide paper s-two">
+      <div class="pair">
+        <div>
+          <h3>金寶電子 品質部門實習</h3>
+          <div class="ba"><div class="num old">2.5天</div><svg class="i"><use href="#i-r"/></svg><div class="num new">1.5小時</div></div>
+          <p>3,000 筆物料比對，本地 AI 機密不外流</p>
+        </div>
+        <div>
+          <h3>學術</h3>
+          <div class="award"><svg class="i medal"><use href="#i-award"/></svg><b>ICIM 2026<br>最佳論文獎</b></div>
+          <p>生成式 AI 大學入學面試模擬系統</p>
+        </div>
       </div>
-    </div>
-    <div class="slide paper s-end">
-      <h2>用 AI 把麻煩<br>變成流程</h2>
-      <div class="rule"></div>
-      <h3>App&nbsp;Store 搜尋「樂跑」・github.com/darrenk1201</h3>
-      <p>謝謝大家</p>
+      <div class="closing">
+        <h2>用 AI 把麻煩變成流程</h2>
+        <p>App&nbsp;Store 搜尋「樂跑」・github.com/darrenk1201</p>
+      </div>
     </div>
     <div class="pg" id="pg"></div>
     <div class="bar" aria-hidden="true"><i id="bar"></i></div>
